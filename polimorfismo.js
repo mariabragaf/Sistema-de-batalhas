@@ -36,6 +36,13 @@ class Guerreiro extends Personagem {
     mostrarForca() {
         return `O ${this.nome} tem ${this.poderDeAtaque} de poder de ataque e possuí ${this.forcaFisica} de força física`;
     }
+
+    atacar(alvo) {
+        const dano = this.poderDeAtaque + this.forcaFisica;
+        console.log(`🗡️ ${this.nome} desferiu um golpe de espada!`);
+        return alvo.receberDano(dano);
+    }
+
 }
 class Mago extends Personagem {
     constructor(nome, poderDeAtaque, poderMagico) {
@@ -45,4 +52,21 @@ class Mago extends Personagem {
     mostrarMagia() {
         return `O ${this.nome} tem ${this.poderDeAtaque} de poder de ataque e possuí ${this.poderMagico} de poder mágico`;
     }
+
+    atacar(alvo) {
+        const dano = this.poderDeAtaque + (this.poderMagico * 2);
+        console.log(`✨ ${this.nome} lançou uma magia poderosa!`);
+        return alvo.receberDano(dano);
+    }
 }
+
+const meuMago = new Mago("Ravena 🔮", 1000, 350);
+const meuGuerreiro = new Guerreiro("Estelar 💫", 2000, 250);
+
+console.log(meuMago.mostrarMagia());
+console.log(meuGuerreiro.mostrarForca());
+
+console.log("---------------------");
+
+console.log(meuMago.atacar(meuGuerreiro));
+console.log(meuGuerreiro.exibirStatus());

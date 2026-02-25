@@ -47,7 +47,14 @@ class Mago extends Personagem {
     }
 }
 
-const meuPersonagem = new Mago("Estelar", 1000, 350);
-console.log(meuPersonagem.mostrarMagia());
-console.log(meuPersonagem.receberDano(5));
-console.log(meuPersonagem.exibirStatus());
+const meuMago = new Mago("Ravena 🔮", 1000, 350);
+console.log(meuMago.mostrarMagia());
+console.log(meuMago.receberDano(5000));
+console.log(meuMago.exibirStatus());
+
+console.log("---------------------");
+
+const meuGuerreiro = new Guerreiro("Estelar 💫", 2000, 250);
+console.log(meuGuerreiro.mostrarForca());
+console.log(meuGuerreiro.receberDano(5000));
+console.log(meuGuerreiro.exibirStatus());
